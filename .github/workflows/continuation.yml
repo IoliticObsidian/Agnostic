@@ -3,7 +3,9 @@ on:
   push:
     paths:
       - scripts/resume_guard.py
+      - scripts/continuation_host.py
       - tests/test_resume_guard.py
+      - tests/test_continuation_host.py
       - .github/workflows/continuation.yml
   workflow_dispatch:
 permissions:
@@ -17,3 +19,4 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m unittest discover -s tests -p test_resume_guard.py -v
+      - run: python3 -m unittest discover -s tests -p test_continuation_host.py -v
