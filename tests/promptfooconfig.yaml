@@ -1,0 +1,11 @@
+description: Deterministic local evaluation; no model provider
+prompts:
+  - '{{input}}'
+providers:
+  - id: echo
+tests:
+  - vars:
+      input: agnostic-evidence-marker
+    assert:
+      - type: equals
+        value: agnostic-evidence-marker

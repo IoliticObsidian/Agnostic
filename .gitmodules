@@ -1,0 +1,19 @@
+[submodule "vendor/crawl4ai"]
+	path = vendor/crawl4ai
+	url = https://github.com/unclecode/crawl4ai.git
+
+[submodule "vendor/changedetection.io"]
+	path = vendor/changedetection.io
+	url = https://github.com/dgtlmoon/changedetection.io.git
+
+[submodule "vendor/playwright-mcp"]
+	path = vendor/playwright-mcp
+	url = https://github.com/microsoft/playwright-mcp.git
+
+[submodule "vendor/ats-scrapers"]
+	path = vendor/ats-scrapers
+	url = https://github.com/kalil0321/ats-scrapers.git
+
+[submodule "vendor/promptfoo"]
+	path = vendor/promptfoo
+	url = https://github.com/promptfoo/promptfoo.git

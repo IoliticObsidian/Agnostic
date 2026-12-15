@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "release": "blocked",
+  "upstreams": [
+    {
+      "name": "crawl4ai",
+      "repository": "https://github.com/unclecode/crawl4ai",
+      "commit": "67b33bd827ca110c171d1e28100c26c03de0946f",
+      "license": "Apache-2.0",
+      "capability": "retrieval",
+      "runtime": "source",
+      "path": "vendor/crawl4ai"
+    },
+    {
+      "name": "changedetection.io",
+      "repository": "https://github.com/dgtlmoon/changedetection.io",
+      "commit": "51353b066014ac27e7c05bbc5abdba88c27cde66",
+      "license": "Apache-2.0",
+      "capability": "monitoring",
+      "runtime": "source",
+      "path": "vendor/changedetection.io"
+    },
+    {
+      "name": "playwright-mcp",
+      "repository": "https://github.com/microsoft/playwright-mcp",
+      "commit": "6d2551e5868811e31f022f841de0edd282483dd2",
+      "license": "Apache-2.0",
+      "capability": "browser",
+      "runtime": "source",
+      "path": "vendor/playwright-mcp"
+    },
+    {
+      "name": "ats-scrapers",
+      "repository": "https://github.com/kalil0321/ats-scrapers",
+      "commit": "82f775224c95bdcf75568fba987119505d013f7b",
+      "license": "MIT",
+      "capability": "employment-adapter",
+      "runtime": "source",
+      "path": "vendor/ats-scrapers"
+    },
+    {
+      "name": "promptfoo",
+      "repository": "https://github.com/promptfoo/promptfoo",
+      "commit": "2aee2e856f1a80604a129e1035e2111d47d09731",
+      "license": "MIT",
+      "capability": "evaluation",
+      "runtime": "npm release 0.128.0; equivalence to source not yet verified",
+      "path": "vendor/promptfoo"
+    }
+  ]
+}

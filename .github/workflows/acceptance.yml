@@ -1,0 +1,47 @@
+name: Agnostic runtime acceptance
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        tool: [crawl4ai, changedetection.io, playwright-mcp, ats-scrapers, promptfoo]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+      - run: python3 scripts/verify_sources.py
+      - name: Install isolated runtime
+        run: bash scripts/install.sh "$TOOL"
+        env:
+          TOOL: ${{ matrix.tool }}
+      - name: Run bounded smoke test
+        run: bash scripts/smoke.sh "$TOOL"
+        env:
+          TOOL: ${{ matrix.tool }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: runtime-evidence-${{ matrix.tool }}
+          path: |
+            .runtime/*/installed.txt
+            .runtime/promptfoo/eval.json
+            .runtime/promptfoo/package-lock.json
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
