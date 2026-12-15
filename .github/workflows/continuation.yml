@@ -1,0 +1,19 @@
+name: Continuation guard regression
+on:
+  push:
+    paths:
+      - scripts/resume_guard.py
+      - tests/test_resume_guard.py
+      - .github/workflows/continuation.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_resume_guard.py -v
