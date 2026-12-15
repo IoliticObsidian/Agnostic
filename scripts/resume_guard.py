@@ -18,25 +18,48 @@ def indexed(rows):
     return result
 
 def reconcile(previous, incoming):
-    """Retain omitted records and append new observations; no implicit closure."""
+    """Preserve earlier records; conflicting observations require explicit review."""
     old=indexed(previous)
     new=indexed(incoming)
-    merged={**old,**new}
+    merged={**new,**old}
+    conflicts=[{"record_id":k,"previous":old[k],"incoming":new[k]}
+               for k in sorted(old.keys() & new.keys()) if old[k]!=new[k]]
     return {"pending":[merged[k] for k in sorted(merged)],
             "retained_missing":sorted(old.keys()-new.keys()),
             "added":sorted(new.keys()-old.keys()),
+            "conflicts":conflicts,
             "previous_sha256":digest(previous),"incoming_sha256":digest(incoming)}
 
-def authorize_restart(pending, dispositions):
-    """A restart that replaces pending work requires explicit evidence for each ID.
-    This checks structure only; evidence authenticity must be independently validated.
+def authorize_restart(pending, dispositions, *, task_id=None, contract_sha256=None,
+                      verified_receipts=None):
+    """Fail closed without host-owned, independently verified receipts.
+
+    The execution host must supply the canonical task/contract and trusted receipt
+    register. A model-supplied register is not independent verification.
+    This function checks binding and completeness, not verifier authenticity.
     """
-    ids=set(indexed(pending))
-    if set(dispositions)!=ids:
+    if not isinstance(task_id,str) or not task_id.strip():
+        raise ValueError("restart blocked: missing canonical task")
+    if not isinstance(contract_sha256,str) or len(contract_sha256)!=64 or any(c not in "0123456789abcdef" for c in contract_sha256):
+        raise ValueError("restart blocked: missing contract digest")
+    if not isinstance(verified_receipts,dict):
+        raise ValueError("restart blocked: missing trusted receipt register")
+    records=indexed(pending)
+    if set(dispositions)!=set(records):
         raise ValueError("restart blocked: incomplete or unexpected dispositions")
     for key,d in dispositions.items():
-        if d.get("decision") not in {"QUALIFIED","REJECT","DUPLICATE","CLOSED"} or not str(d.get("reason") or "").strip() or not str(d.get("evidence_ref") or "").strip():
+        if d.get("decision") not in {"QUALIFIED","REJECT","DUPLICATE","CLOSED","COMPLETED","CANCELLED","SUPERSEDED"} or not str(d.get("reason") or "").strip() or not str(d.get("evidence_ref") or "").strip():
             raise ValueError("restart blocked: unresolved or unsupported disposition "+key)
+        r=verified_receipts.get(key,{})
+        if not (r.get("verdict")=="PASS" and r.get("task_id")==task_id
+                and r.get("contract_sha256")==contract_sha256
+                and r.get("record_sha256")==digest(records[key])
+                and r.get("disposition_sha256")==digest(d)
+                and r.get("evidence_ref")==d["evidence_ref"]
+                and isinstance(r.get("actor_id"),str) and r["actor_id"].strip()
+                and isinstance(r.get("verifier_id"),str) and r["verifier_id"].strip()
+                and r["actor_id"]!=r["verifier_id"]):
+            raise ValueError("restart blocked: missing, stale or unverified receipt "+key)
     return True
 
 def main():
