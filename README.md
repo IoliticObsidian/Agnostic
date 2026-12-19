@@ -29,3 +29,5 @@ Repeat install and smoke for each tool name in `config/upstreams.lock.json`. Eac
 This is a **release candidate**, not a certified production deployment. Source commits are pinned; transitive Python dependencies and the published Promptfoo package require further lock/integrity review. Playwright MCP's pinned source depends on an alpha Playwright build; require a stable compatible release or explicit evidence-backed exception before production. The employment adapter must not turn updated timestamps into verified original posting dates. Access-denied, malformed or missing observations are unknown, never deletion or closure.
 
 CI checks source integrity, installation and bounded synthetic smoke tests; passing those checks is not proof of live reliability, hardened deployment, or complete project integration. See [acceptance criteria](docs/RELEASE_GATE.md). No recurring checks, outbound notifications, automatic applications, paid APIs, or deployments are enabled.
+
+For governed execution and release, see the [executive gate review candidate](docs/EXECUTIVE_GATE.md). It extends the existing continuation boundary without replacing project controllers.

@@ -26,3 +26,5 @@ No private project records, account information, real receipts or credentials be
 in this public repository. Tests use synthetic inputs. No recurring schedule, paid API,
 hosting deployment, native plugin install, or change to global account settings is
 performed by this commit.
+
+The [executive gate](EXECUTIVE_GATE.md) is an additional review candidate for host-owned routing, step execution, scoped approvals and final result release. New host integrations should route governed work through that boundary and keep low-level continuation dispatch inaccessible to workers. Existing continuation callers remain compatible. The new gate is not deployed.
